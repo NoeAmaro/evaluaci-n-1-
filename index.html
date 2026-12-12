@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Examen diagnóstico de álgebra y pensamiento matemático</title>
+<meta name="claude:search" content="Examen diagnóstico y de práctica de 30 reactivos de opción múltiple tipo EXANI-II: ecuaciones, geometría con álgebra, fracciones, sistemas, porcentajes y probabilidad. Da retroalimentación inmediata, calificación final, desglose por bloque y un resumen para copiar.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1f5fb;--card:#fff;--ink:#14213d;--mut:#5b6785;--line:#d6deee;--acc:#2447d6;--accb:#fff;--ok:#0f7a55;--okb:#e0f5ec;--bad:#b3261e;--badb:#fde7e5;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1424;--card:#172038;--ink:#e8ecf8;--mut:#9aa6c4;--line:#2b3757;--acc:#7f9bff;--accb:#0e1424;--ok:#5fdca9;--okb:#10382b;--bad:#ff8f86;--badb:#3d1a18;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1424;--card:#172038;--ink:#e8ecf8;--mut:#9aa6c4;--line:#2b3757;--acc:#7f9bff;--accb:#0e1424;--ok:#5fdca9;--okb:#10382b;--bad:#ff8f86;--badb:#3d1a18;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:680px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:14px}
+h1{font-size:1.6rem;line-height:1.2;margin:0 0 8px}h2{font-size:1.2rem;margin:0 0 10px}
+p{margin:0 0 10px}.mut{color:var(--mut)}
+input[type=text]{width:100%;font:inherit;padding:12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--acc);color:var(--accb);border:0;border-radius:10px;padding:12px 20px;font-weight:700;min-height:48px}
+.btn.alt{background:transparent;color:var(--acc);border:2px solid var(--acc)}
+.btn:focus-visible,.opt:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.top{display:flex;justify-content:space-between;font-size:.95rem;color:var(--mut);margin-bottom:6px}
+.bar{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin-bottom:14px}.bar i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.tag{display:inline-block;font-size:.85rem;background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:2px 10px;margin-bottom:10px}
+.q{font-size:1.15rem;font-weight:700;margin-bottom:14px}
+.opt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;min-height:52px}
+.opt b{flex:none;width:30px;height:30px;border-radius:50%;background:var(--bg);display:grid;place-items:center}
+.opt:not(:disabled):hover{border-color:var(--acc)}
+.opt.ok{border-color:var(--ok);background:var(--okb)}.opt.ok b{background:var(--ok);color:var(--okb)}
+.opt.bad{border-color:var(--bad);background:var(--badb)}.opt.bad b{background:var(--bad);color:var(--badb)}
+.opt:disabled{cursor:default}
+.fb{border-radius:12px;padding:14px;margin:4px 0 14px}.fb.ok{background:var(--okb);color:var(--ok)}.fb.bad{background:var(--badb);color:var(--bad)}
+.fb strong{display:block;font-size:1.1rem;margin-bottom:4px}.fb span{color:var(--ink)}
+.big{text-align:center}.big .n{font-size:3.4rem;font-weight:700;line-height:1.1;color:var(--acc)}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.blk{margin-bottom:12px}.blk div{display:flex;justify-content:space-between;gap:8px;font-size:.95rem}.blk .bar{margin:4px 0 0}
+.rv{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:.95rem}
+.rv em{font-style:normal;flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700}
+.rv .g{background:var(--okb);color:var(--ok)}.rv .r{background:var(--badb);color:var(--bad)}
+textarea{width:100%;height:150px;font:14px/1.4 ui-monospace,Menlo,monospace;padding:10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const B=["Ecuaciones de primer grado","Incógnita en ambos lados","Geometría y álgebra","Fracciones","Sistemas, porcentajes y probabilidad"];
+// [bloque, pregunta, opciones, índice correcto, explicación]
+const Q=[
+[0,"Resuelve: 3x + 7 = 22",["4","5","6","7"],1,"3x = 22 − 7 = 15, entonces x = 15 ÷ 3 = 5."],
+[0,"Resuelve: 2(x − 3) = 14",["7","8","10","17"],2,"Divide entre 2: x − 3 = 7, entonces x = 10."],
+[0,"Resuelve: x/4 + 3 = 8",["44","12","5","20"],3,"x/4 = 8 − 3 = 5, entonces x = 5 × 4 = 20."],
+[0,"Resuelve: (2x − 1)/3 = 5",["8","7","9","6"],0,"2x − 1 = 15, 2x = 16, entonces x = 8."],
+[0,"Resuelve: 5(x + 2) − 3(x − 4) = 30",["6","8","4","2"],2,"5x + 10 − 3x + 12 = 2x + 22 = 30, entonces 2x = 8 y x = 4."],
+[0,"Resuelve: x/2 + x/3 = 10",["15","12","10","6"],1,"Multiplica por 6: 3x + 2x = 60, entonces 5x = 60 y x = 12."],
+[1,"Resuelve: 5x − 4 = 2x + 11",["5","3","7","15"],0,"5x − 2x = 11 + 4, entonces 3x = 15 y x = 5."],
+[1,"Resuelve: 7x + 3 = 3x − 9",["3","−3","−6","12"],1,"7x − 3x = −9 − 3, entonces 4x = −12 y x = −3."],
+[1,"Resuelve: 4(x − 2) = 2x + 6",["1","5","7","14"],2,"4x − 8 = 2x + 6, entonces 2x = 14 y x = 7."],
+[1,"Resuelve: 3(2x + 1) = 4x + 11",["2","8","7","4"],3,"6x + 3 = 4x + 11, entonces 2x = 8 y x = 4."],
+[1,"Resuelve: x/2 − 1 = x/3 + 1",["12","6","10","18"],0,"Multiplica por 6: 3x − 6 = 2x + 6, entonces x = 12."],
+[1,"Resuelve: 10 − 2x = x − 8",["2","6","3","18"],1,"10 + 8 = x + 2x, entonces 18 = 3x y x = 6."],
+[2,"Un rectángulo mide (x + 3) de largo y x de ancho. Si su perímetro es 26 cm, ¿cuánto vale x?",["4","6","5","10"],2,"P = 2(x + 3 + x) = 4x + 6 = 26, entonces 4x = 20 y x = 5."],
+[2,"Un cuadrado tiene lado (x + 2) y perímetro 36 cm. ¿Cuánto vale x?",["9","5","16","7"],3,"4(x + 2) = 36, entonces x + 2 = 9 y x = 7."],
+[2,"Un rectángulo mide 3x de largo y 2x de ancho, y su área es 96 cm². ¿Cuánto vale x?",["4","8","16","2"],0,"Área = 6x² = 96, entonces x² = 16 y x = 4 (la longitud es positiva)."],
+[2,"Un triángulo tiene base b y altura (b + 2). Su área es 12 cm². ¿Cuánto mide la base?",["3","6","4","8"],2,"b(b + 2)/2 = 12 → b² + 2b − 24 = 0 → (b + 6)(b − 4) = 0. Como b > 0, b = 4."],
+[2,"El área de un cuadrado es 81 cm². ¿Cuál es su perímetro?",["36 cm","18 cm","9 cm","81 cm"],0,"El lado es √81 = 9 cm, así que el perímetro es 4 × 9 = 36 cm."],
+[2,"El largo de un rectángulo es 2 m mayor que su ancho y su área es 35 m². ¿Cuánto mide el ancho?",["3 m","5 m","7 m","35 m"],1,"w(w + 2) = 35 → w² + 2w − 35 = 0 → (w + 7)(w − 5) = 0. Como w > 0, w = 5 m."],
+[3,"Si 3/4 de un pastel se reparten en partes iguales entre 3 personas, ¿qué fracción del pastel entero recibe cada una?",["1/3","1/2","1/4","3/7"],2,"(3/4) ÷ 3 = 3/12 = 1/4."],
+[3,"Calcula: 2/3 × 3/5",["5/8","6/8","1/5","2/5"],3,"Numeradores: 2 × 3 = 6. Denominadores: 3 × 5 = 15. 6/15 = 2/5."],
+[3,"Tienes $60. Gastas 1/4 en pasaje y 1/3 en comida. ¿Cuánto dinero te queda?",["$25","$35","$15","$20"],0,"Pasaje: $15. Comida: $20. Gastaste $35, así que te quedan $60 − $35 = $25."],
+[3,"Un tanque de 120 litros se vacía en 3/8 de su capacidad. ¿Cuántos litros quedan?",["45","75","80","90"],1,"Se usan 3/8 × 120 = 45 L. Quedan 120 − 45 = 75 L."],
+[3,"Un listón de 5/6 m se corta en 5 partes iguales. ¿Cuánto mide cada parte?",["1/5 m","25/6 m","1/6 m","5/11 m"],2,"(5/6) ÷ 5 = 5/30 = 1/6 m."],
+[3,"En un grupo de 40 alumnos, 1/4 reprobó. De los que no reprobaron, 3/5 sacó 8 o más. ¿Cuántos alumnos sacaron 8 o más?",["24","12","30","18"],3,"Reprobaron 10, así que aprobaron 30. Luego 3/5 × 30 = 18."],
+[4,"Resuelve el sistema: x + y = 10 y x − y = 2. ¿Cuánto vale x?",["4","6","8","2"],1,"Suma las ecuaciones: 2x = 12, entonces x = 6 (y = 4)."],
+[4,"Un cuaderno y 2 plumas cuestan $28. Dos cuadernos y 1 pluma cuestan $38. ¿Cuánto cuesta un cuaderno?",["$16","$12","$18","$22"],0,"c + 2p = 28 y 2c + p = 38. De la primera, c = 28 − 2p; sustituye: 56 − 3p = 38, p = 6 y c = 16."],
+[4,"Una camisa de $400 tiene 25% de descuento. ¿Cuánto se paga?",["$100","$350","$300","$375"],2,"25% de 400 = 100. Se paga 400 − 100 = $300."],
+[4,"Un celular de $2,000 sube 15% de precio. ¿Cuál es su precio nuevo?",["$2,150","$2,015","$2,500","$2,300"],3,"15% de 2,000 = 300. Precio nuevo: 2,000 + 300 = $2,300."],
+[4,"Una bolsa tiene 3 canicas rojas, 5 azules y 2 verdes. Si sacas una al azar, ¿cuál es la probabilidad de que sea azul?",["3/10","1/2","1/5","5/8"],1,"Casos favorables: 5. Casos totales: 10. P = 5/10 = 1/2."],
+[4,"Se lanza un dado de 6 caras. ¿Cuál es la probabilidad de obtener un número par mayor que 2?",["1/6","1/2","1/3","2/3"],2,"Los números que cumplen son 4 y 6: 2 casos de 6. P = 2/6 = 1/3."]
+];
+const L="ABCD",N=Q.length,app=document.getElementById("app");
+let name="",i=0,ans=[];
+const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+function start(){
+  app.innerHTML=`<div class="card"><h1>Examen diagnóstico de álgebra y pensamiento matemático</h1>
+  <p class="mut">${N} preguntas de opción múltiple en 5 bloques. Al elegir una respuesta verás de inmediato si estuvo bien o mal, la opción correcta y cómo se resuelve. Al final recibes tu calificación y tu resumen.</p>
+  <p><label for="nm"><b>Nombre del alumno</b></label></p>
+  <input id="nm" type="text" autocomplete="name" placeholder="Escribe tu nombre completo">
+  <p id="er" class="mut" style="color:var(--bad)" hidden>Escribe tu nombre para comenzar.</p>
+  <div class="row" style="justify-content:flex-start"><button class="btn" id="go">Comenzar examen</button></div></div>`;
+  const f=()=>{const v=document.getElementById("nm").value.trim();if(!v){document.getElementById("er").hidden=false;return}name=v;i=0;ans=[];show()};
+  document.getElementById("go").onclick=f;
+  document.getElementById("nm").onkeydown=e=>{if(e.key==="Enter")f()};
+}
+function show(){
+  const q=Q[i];
+  app.innerHTML=`<div class="top"><span>Pregunta ${i+1} de ${N}</span><span>${ans.filter((a,k)=>a===Q[k][3]).length} aciertos</span></div>
+  <div class="bar"><i style="width:${i/N*100}%"></i></div>
+  <div class="card"><span class="tag">${B[q[0]]}</span><div class="q">${esc(q[1])}</div>
+  <div id="ops">${q[2].map((o,k)=>`<button class="opt" data-k="${k}"><b>${L[k]}</b><span>${esc(o)}</span></button>`).join("")}</div>
+  <div id="fb" aria-live="polite"></div></div>`;
+  document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pick(+b.dataset.k));
+}
+function pick(k){
+  const q=Q[i],c=q[3],good=k===c;ans[i]=k;
+  document.querySelectorAll(".opt").forEach((b,j)=>{b.disabled=true;if(j===c)b.classList.add("ok");else if(j===k)b.classList.add("bad")});
+  document.getElementById("fb").innerHTML=`<div class="fb ${good?"ok":"bad"}"><strong>${good?"¡Bien! Respuesta correcta":"Mal. La respuesta correcta es "+L[c]+") "+esc(q[2][c])}</strong><span>${esc(q[4])}</span></div>
+  <button class="btn" id="nx">${i<N-1?"Siguiente pregunta":"Ver mi calificación"}</button>`;
+  const n=document.getElementById("nx");n.onclick=()=>{if(i<N-1){i++;show();window.scrollTo(0,0)}else{result();window.scrollTo(0,0)}};
+  n.focus({preventScroll:false});
+}
+function summary(){
+  const t=ans.filter((a,k)=>a===Q[k][3]).length,p=Math.round(t/N*100);
+  let s=`RESULTADOS – Examen diagnóstico de álgebra\nAlumno: ${name}\nAciertos: ${t} de ${N}\nPorcentaje: ${p}%\nCalificación: ${(t/N*10).toFixed(1)} / 10\n\nPor bloque:\n`;
+  B.forEach((b,x)=>{const ids=Q.map((q,k)=>q[0]===x?k:-1).filter(k=>k>=0);s+=`- ${b}: ${ids.filter(k=>ans[k]===Q[k][3]).length}/${ids.length}\n`});
+  const m=Q.map((q,k)=>ans[k]!==q[3]?k+1:0).filter(Boolean);
+  return s+`\nPreguntas falladas: ${m.length?m.join(", "):"ninguna"}`;
+}
+function result(){
+  const t=ans.filter((a,k)=>a===Q[k][3]).length,p=Math.round(t/N*100),g=(t/N*10).toFixed(1);
+  const msg=p>=80?"Muy buen nivel. Repasa solo los reactivos que fallaste.":p>=60?"Vas bien, pero hay temas por reforzar. Revisa los bloques con menos aciertos.":"Necesitas más práctica. Empieza por los bloques con menos aciertos y vuelve a intentarlo.";
+  const bl=B.map((b,x)=>{const ids=Q.map((q,k)=>q[0]===x?k:-1).filter(k=>k>=0),a=ids.filter(k=>ans[k]===Q[k][3]).length,pc=Math.round(a/ids.length*100);
+    return `<div class="blk"><div><span>${b}</span><b>${a}/${ids.length}</b></div><div class="bar"><i style="width:${pc}%;background:${pc>=70?"var(--ok)":pc>=50?"var(--acc)":"var(--bad)"}"></i></div></div>`}).join("");
+  const rv=Q.map((q,k)=>{const ok=ans[k]===q[3];return `<div class="rv"><em class="${ok?"g":"r"}">${ok?"✓":"✗"}</em><div><b>${k+1}.</b> ${esc(q[1])}<br><span class="mut">Tu respuesta: ${L[ans[k]]}) ${esc(q[2][ans[k]])}${ok?"":` · Correcta: ${L[q[3]]}) ${esc(q[2][q[3]])}`}</span><br><span class="mut">${esc(q[4])}</span></div></div>`}).join("");
+  app.innerHTML=`<div class="card big"><p class="mut">${esc(name)}</p><div class="n">${g} / 10</div>
+  <p><b>${t} de ${N} aciertos</b> · ${p}% · ${p} / 100</p><p>${msg}</p></div>
+  <div class="card"><h2>Cómo vas por bloque</h2>${bl}</div>
+  <div class="card"><h2>Copiar resumen de resultados</h2><p class="mut">Cópialo y envíaselo a tu profesor.</p>
+  <textarea id="sm" readonly>${esc(summary())}</textarea>
+  <div class="row"><button class="btn" id="cp">Copiar resumen de resultados</button><button class="btn alt" id="rs">Repetir examen</button></div><p id="ok" class="mut" style="text-align:center" hidden>Resumen copiado.</p></div>
+  <div class="card"><h2>Revisión de las ${N} preguntas</h2>${rv}</div>`;
+  document.getElementById("cp").onclick=async()=>{const ta=document.getElementById("sm");let done=false;
+    try{await navigator.clipboard.writeText(ta.value);done=true}catch(e){}
+    if(!done){ta.select();try{done=document.execCommand("copy")}catch(e){}}
+    const o=document.getElementById("ok");o.textContent=done?"Resumen copiado.":"Selecciona el texto y cópialo manualmente.";o.hidden=false};
+  document.getElementById("rs").onclick=start;
+}
+start();
+</script>
+</body>
+</html>
